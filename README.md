@@ -33,7 +33,9 @@ Total Loan Amount = SUM('credit_risk_dataset'[loan_amnt])
 
 Default Loan Amount = CALCULATE([Total Loan Amount], credit_risk_dataset[loan_status]=1)
 
-Default Rate =DIVIDE([Default Loan Amount],[Total Loans])
+Default Loans = CALCULATE([Total Loans], credit_risk_dataset[loan_status] = 1)
+
+Default Rate = DIVIDE([Default Loans], [Total Loans])
 
 Average Interest = AVERAGE('credit_risk_dataset'[loan_int_rate])
 
